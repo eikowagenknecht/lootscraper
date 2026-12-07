@@ -81,7 +81,7 @@ export function isCommandForThisBot(ctx: Context): boolean {
 
   const mention = match.groups?.mention;
   if (mention !== undefined) {
-    return mention.toLowerCase() === ctx.me.username.toLowerCase();
+    return mention.toLowerCase() === ctx.me.username?.toLowerCase();
   }
 
   // The command is not addressed to anyone in particular. Only in private chats
