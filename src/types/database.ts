@@ -32,7 +32,6 @@ interface AnnouncementsTable {
 
 export type Announcement = Selectable<AnnouncementsTable>;
 export type NewAnnouncement = Insertable<AnnouncementsTable>;
-export type AnnouncementUpdate = Updateable<AnnouncementsTable>;
 
 /** A game, links igdb and steam info together. */
 interface GamesTable {
@@ -43,7 +42,6 @@ interface GamesTable {
 
 export type Game = Selectable<GamesTable>;
 export type NewGame = Insertable<GamesTable>;
-export type GameUpdate = Updateable<GamesTable>;
 
 /** Information about a game, gathered from IDGB */
 interface IgdbInfoTable {
@@ -128,7 +126,6 @@ interface TelegramChatsTable {
 
 export type TelegramChat = Selectable<TelegramChatsTable>;
 export type NewTelegramChat = Insertable<TelegramChatsTable>;
-export type TelegramChatUpdate = Updateable<TelegramChatsTable>;
 
 /** Subscription of a chat to a category for Telegram notifications. */
 interface TelegramSubscriptionsTable {

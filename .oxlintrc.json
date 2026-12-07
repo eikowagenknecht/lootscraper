@@ -56,6 +56,7 @@
     "unicorn/no-null": "off",
 
     // Pedantic Overwrites
+    "no-redeclare": "off", // tsc reports real redeclarations; this rule flags valid same-name value + type pairs
     "max-lines-per-function": "off",
     "no-warning-comments": "off",
     "no-inline-comments": "off",

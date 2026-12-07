@@ -99,7 +99,7 @@ describe("Callback Pack", () => {
     });
 
     test("should escape backslashes", () => {
-      const data = { value: "hello\\world" };
+      const data = { value: String.raw`hello\world` };
       const packed = packData(data, EscapeSchema);
 
       expect(packed).toContain(String.raw`\\`);
@@ -149,7 +149,7 @@ describe("Callback Pack", () => {
     });
 
     test("should handle multiple escapes in the same string", () => {
-      const data = { value: "hello:world\\with:many:special\\chars" };
+      const data = { value: String.raw`hello:world\with:many:special\chars` };
       const packed = packData(data, EscapeSchema);
       const unpacked = unpackData(packed, EscapeSchema);
 
@@ -407,27 +407,27 @@ describe("Callback Pack", () => {
       const testCases: TestCase[] = [
         {
           input: ":",
-          expectedPacked: "\\:", // Simple colon should be escaped
+          expectedPacked: String.raw`\:`, // Simple colon should be escaped
         },
         {
           input: "\\",
-          expectedPacked: "\\\\", // Single backslash should be escaped
+          expectedPacked: String.raw`\\`, // Single backslash should be escaped
         },
         {
-          input: "\\:",
-          expectedPacked: "\\\\\\:", // Backslash-colon should have both escaped
+          input: String.raw`\:`,
+          expectedPacked: String.raw`\\\:`, // Backslash-colon should have both escaped
         },
         {
           input: ":",
-          expectedPacked: "\\:", // Colon should be escaped
+          expectedPacked: String.raw`\:`, // Colon should be escaped
         },
         {
           input: "null",
-          expectedPacked: "\\null", // Special value should be escaped when it's content
+          expectedPacked: String.raw`\null`, // Special value should be escaped when it's content
         },
         {
           input: "undef",
-          expectedPacked: "\\undef", // Special value should be escaped when it's content
+          expectedPacked: String.raw`\undef`, // Special value should be escaped when it's content
         },
       ];
 
@@ -616,8 +616,8 @@ describe("Callback Pack", () => {
     test("should round-trip complex data correctly", () => {
       const testCases = [
         {
-          name: "John:Doe:\\Test",
-          id: "123:456\\789",
+          name: String.raw`John:Doe:\Test`,
+          id: String.raw`123:456\789`,
         },
         {
           name: "",
@@ -625,7 +625,7 @@ describe("Callback Pack", () => {
         },
         {
           name: "   ",
-          id: "\\:\\:",
+          id: String.raw`\:\:`,
         },
       ];
 
