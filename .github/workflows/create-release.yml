@@ -38,7 +38,7 @@ jobs:
           echo "Latest tag:"
           git describe --tags --abbrev=0
       - name: Generate release
-        run: pnpm dlx semantic-release
+        run: pnpm exec semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
