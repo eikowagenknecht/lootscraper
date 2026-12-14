@@ -30,7 +30,7 @@ pnpm test:all         # Run both unit and contract tests
 ```bash
 pnpm run lint         # Full lint (TypeScript check + oxlint + oxfmt)
 pnpm run type-check   # TypeScript type checking only
-pnpm run check        # Combined lint + type-check
+pnpm run check        # Combined lint + type-check + knip
 pnpm run format       # Format code with oxfmt
 ```
 

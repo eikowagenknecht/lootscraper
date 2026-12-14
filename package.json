@@ -24,7 +24,7 @@
     "lint:oxfmt": "oxfmt ./src ./tests --check",
     "format": "oxfmt ./src ./tests",
     "type-check": "tsc --noEmit",
-    "check": "pnpm run lint && pnpm run type-check",
+    "check": "pnpm run lint && pnpm run type-check && pnpm run knip",
     "prepare": "test -n \"$CI\" || test -n \"$DOCKER_CONTAINER\" || env | grep -q ^DEPENDABOT || lefthook install",
     "clean:npm": "pnpm dlx rimraf -rf node_modules",
     "sync:npm": "pnpm i --frozen-lockfile",
