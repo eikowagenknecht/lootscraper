@@ -39,7 +39,7 @@ export async function countOffers(): Promise<number> {
  * Counts active offers. Fetches all offers into memory rather than using
  * COUNT(*) for simplicity - acceptable since the dataset is small (typically
  * under 100 active offers).
- * @param now The current time to check offer validity against
+ * @param now - The current time to check offer validity against
  * @returns The number of currently active offers
  */
 export async function countActiveOffers(now: DateTime): Promise<number> {
@@ -55,13 +55,13 @@ export async function countActiveOffers(now: DateTime): Promise<number> {
  * Offers that previously had no validTo date but now do have one are considered
  * the same offer because some sites (Steam) add the "valid to" date only when
  * the offer already has been there for a while.
- * @param options Parameters
- * @param options.source The source of the offer
- * @param options.type The type of the offer
- * @param options.duration The duration of the offer
- * @param options.platform The platform of the offer
- * @param options.title The title of the offer
- * @param options.validTo The validTo date of the offer
+ * @param options - Parameters
+ * @param options.source - The source of the offer
+ * @param options.type - The type of the offer
+ * @param options.duration - The duration of the offer
+ * @param options.platform - The platform of the offer
+ * @param options.title - The title of the offer
+ * @param options.validTo - The validTo date of the offer
  * @returns The offer if found, otherwise undefined
  */
 export async function findOffer({

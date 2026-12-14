@@ -137,7 +137,7 @@ export abstract class AmazonBaseScraper extends BaseScraper {
    * So for now to have something, we will assume that it means
    * "the end of the day in UTC". This is probably up to 1 day wrong,
    * but at least we have a rough indication of when the offer ends.
-   * @param dateStr The date string to parse
+   * @param dateStr - The date string to parse
    * @returns The parsed date or null if parsing failed
    */
   protected parseDateString(dateStr: string): DateTime | null {

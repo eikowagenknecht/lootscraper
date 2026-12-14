@@ -170,7 +170,7 @@ export class FabAssetsScraper extends BaseScraper {
   /**
    * Extract the end date from the blade title, e.g.
    * "Limited-Time Free (Until July 14 at 9:59 AM ET)".
-   * @param bladeTitle The title of the blade containing the end date
+   * @param bladeTitle - The title of the blade containing the end date
    * @returns The end date as an ISO string, or null if it can't be parsed
    */
   private parseEndDate(bladeTitle: string): string | null {

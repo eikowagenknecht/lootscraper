@@ -4,7 +4,7 @@
  * Escaped characters: '_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!', '\\'
  *
  * See https://core.telegram.org/bots/api#markdownv2-style
- * @param text The text to escape
+ * @param text - The text to escape
  * @returns The escaped text
  */
 // oxlint-disable-next-line jsdoc/require-returns -- https://github.com/oxc-project/oxc/issues/13776
@@ -18,7 +18,7 @@ export function escapeText(text: string): string {
  * Escaped characters: '`', '\\'
  *
  * See https://core.telegram.org/bots/api#markdownv2-style
- * @param text The text to escape
+ * @param text - The text to escape
  * @returns The escaped text
  */
 // oxlint-disable-next-line jsdoc/require-returns -- https://github.com/oxc-project/oxc/issues/13776
@@ -32,7 +32,7 @@ export function escapeCode(text: string): string {
  * Escaped characters: ')', '\\'
  *
  * See https://core.telegram.org/bots/api#markdownv2-style
- * @param url The url to escape
+ * @param url - The url to escape
  * @returns The escaped url
  */
 // oxlint-disable-next-line jsdoc/require-returns -- https://github.com/oxc-project/oxc/issues/13776

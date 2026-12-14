@@ -95,8 +95,8 @@ class ScraperService {
 
   /**
    * Queue a specific scraper by name (case-insensitive)
-   * @param name The scraper name (e.g., "AmazonGames", "steamloot")
-   * @param forceNow If true, queue to run immediately
+   * @param name - The scraper name (e.g., "AmazonGames", "steamloot")
+   * @param forceNow - If true, queue to run immediately
    * @returns The scraper name if found and queued, null if not found
    */
   async queueScraperByName(name: string, forceNow = false): Promise<string | null> {
@@ -242,7 +242,7 @@ class ScraperService {
 
   /**
    * Run scraping for a single scraper and store results
-   * @param scraper The scraper instance to run
+   * @param scraper - The scraper instance to run
    * @returns The number of offers found and new offers
    */
   async runSingleScrape(scraper: ScraperInstance): Promise<ScrapeResult> {

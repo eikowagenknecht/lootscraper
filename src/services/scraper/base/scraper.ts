@@ -367,7 +367,7 @@ export abstract class BaseScraper {
 
   /**
    * Categorize offers by title (demo, etc.).
-   * @param offers The offers to categorize
+   * @param offers - The offers to categorize
    * @returns The categorized offers
    */
   protected categorizeOffers(offers: Omit<NewOffer, "category">[]): NewOffer[] {
@@ -388,7 +388,7 @@ export abstract class BaseScraper {
 
   /**
    * Only keep offers that are valid.
-   * @param offers The offers to filter
+   * @param offers - The offers to filter
    * @returns The valid offers
    */
   protected filterForValidOffers(offers: NewOffer[]): NewOffer[] {
@@ -407,7 +407,7 @@ export abstract class BaseScraper {
    * - "Title Demo (Version)",
    * - "Title Demo (Great game)",
    * - "Title Demo Version"
-   * @param title The title to check
+   * @param title - The title to check
    * @returns true if the title is a demo, false otherwise
    */
   protected isDemo(title: string): boolean {
@@ -426,7 +426,7 @@ export abstract class BaseScraper {
    * - "Title Alpha (Version)",
    * - "Title Alpha (Great game)",
    * - "Title Alpha Version"
-   * @param title The title to check
+   * @param title - The title to check
    * @returns true if the title is a prerelease, false otherwise
    */
   protected isPrerelease(title: string): boolean {
@@ -443,7 +443,7 @@ export abstract class BaseScraper {
   /**
    * Check if the offer is "always" valid. That means the end date is
    * unreasonably far in the future (100 days or more).
-   * @param validTo The end date of the offer
+   * @param validTo - The end date of the offer
    * @returns true if the offer is always valid, false otherwise
    */
   protected isFakeAlways(validTo: DateTime): boolean {
@@ -454,8 +454,8 @@ export abstract class BaseScraper {
   /**
    * Scroll down to the bottom of the given element.
    * Useful for pages with infinite scrolling.
-   * @param page The Playwright page to scroll
-   * @param elementId The ID of the element to scroll
+   * @param page - The Playwright page to scroll
+   * @param elementId - The ID of the element to scroll
    */
   protected async scrollElementToBottom(page: Page, elementId: string): Promise<void> {
     const scrollAmount: number = await page.evaluate(

@@ -52,8 +52,8 @@ function levenshteinDistance(s1: string, s2: string): number {
  * Warning: This is currently a Claude-generated Levenshtein distance algorithm.
  * The results need to be monitored. If it is not good enough, it should be
  * replaced with e.g. fuse.js. The benchmark is Python's difflib.SequenceMatcher.
- * @param search The search term
- * @param result The result to compare
+ * @param search - The search term
+ * @param result - The result to compare
  * @returns A score between 0 and 1, where 1 is a perfect match
  */
 export function getMatchScore(search: string, result: string): number {
@@ -105,7 +105,7 @@ export function getMatchScore(search: string, result: string): number {
 /**
  * Replace non-Latin characters with their closest representation and replace
  * the quote sign (") because that would break the query.
- * @param str The string to normalize
+ * @param str - The string to normalize
  * @returns The normalized string
  */
 export function normalizeString(str: string): string {
@@ -192,7 +192,7 @@ export function combineTitle(gameTitle: string, lootTitle: string): string {
  * 2. By the second colon (TITLE: TITLEDETAIL: LOOTDETAIL)
  * 3. By the "Get ... in [Game] pattern" (to catch games with a colon in the name)
  * 4. By the ": " pattern (TITLE: LOOT)
- * @param title The combined title as seen in the offer
+ * @param title - The combined title as seen in the offer
  * @returns Both the probable game name and the resulting offer title
  */
 
@@ -375,8 +375,8 @@ export function getAllEnabledFeedFilenames(prefix: string) {
 
 /**
  * Splits a string into chunks, preferring natural word boundaries up to the maximum size
- * @param input The string to split into chunks
- * @param maxChunkSize The maximum size of each chunk
+ * @param input - The string to split into chunks
+ * @param maxChunkSize - The maximum size of each chunk
  * @returns An array of string chunks
  * @throws {Error} If maxChunkSize is less than 1
  */

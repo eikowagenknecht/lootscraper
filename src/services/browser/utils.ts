@@ -9,7 +9,7 @@ import { getDataPath } from "@/utils/path";
 /**
  * Scroll down to the bottom of the current page.
  * Useful for pages with infinite scrolling.
- * @param page The Playwright page to scroll.
+ * @param page - The Playwright page to scroll.
  */
 export async function scrollPageToBottom(page: Page): Promise<void> {
   // Get scroll height
