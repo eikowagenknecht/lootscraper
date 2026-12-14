@@ -6,7 +6,7 @@
  *
  * Previous implementation used the GraphQL endpoint at store.epicgames.com/graphql with
  * Apollo Client, but that endpoint started returning 403 errors due to Cloudflare's
- * bot protection.
+ * bot protection. That implementation (epicApiGraphql.ts) was removed in commit c4391b1.
  */
 import { DateTime } from "luxon";
 
