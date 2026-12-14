@@ -48,7 +48,7 @@ export function getFeedChannelName(combination: FeedCombination, prefix = ""): s
  * @param categoryName - The name for the category channel.
  * @returns The ID of the category channel.
  */
-export async function ensureCategoryChannel(guild: Guild, categoryName: string): Promise<string> {
+async function ensureCategoryChannel(guild: Guild, categoryName: string): Promise<string> {
   // Look for existing category
   const existingCategory = guild.channels.cache.find(
     (ch) => ch.type === ChannelType.GuildCategory && ch.name === categoryName,
@@ -122,27 +122,6 @@ export async function ensureFeedChannel(
   });
 
   return newChannel;
-}
-
-/**
- * Gets an existing channel for a feed combination, or undefined if it doesn't exist.
- * @param guild - The Discord guild to search in.
- * @param combination - The feed combination to find a channel for.
- * @param prefix - Optional prefix used in the channel name.
- * @returns The text channel if found, undefined otherwise.
- */
-export function getExistingFeedChannel(
-  guild: Guild,
-  combination: FeedCombination,
-  prefix = "",
-): TextBasedFeedChannel | undefined {
-  const channelName = getFeedChannelName(combination, prefix);
-
-  return guild.channels.cache.find(
-    (ch) =>
-      (ch.type === ChannelType.GuildText || ch.type === ChannelType.GuildAnnouncement) &&
-      ch.name === channelName,
-  ) as TextBasedFeedChannel | undefined;
 }
 
 /**

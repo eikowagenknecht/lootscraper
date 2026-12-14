@@ -15,7 +15,7 @@ export async function handleRefreshCommand(ctx: CommandContext<BotContext>): Pro
   await refreshOffersForChat(ctx);
 }
 
-export async function refreshOffersForChat(ctx: BotContext): Promise<void> {
+async function refreshOffersForChat(ctx: BotContext): Promise<void> {
   const dbChat = await getDbChat(ctx);
   if (!dbChat) {
     await ctx.reply("You are not registered. Please register with /start command.");

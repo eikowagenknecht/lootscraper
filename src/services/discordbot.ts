@@ -25,7 +25,7 @@ export interface DiscordConfig {
   categoryName: string;
 }
 
-export class DiscordBotService {
+class DiscordBotService {
   private static instance: DiscordBotService | null = null;
   private client: Client | null = null;
   private discordConfig: DiscordConfig | null = null;

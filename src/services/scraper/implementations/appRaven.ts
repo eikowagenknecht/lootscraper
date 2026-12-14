@@ -10,7 +10,7 @@ import { cleanGameTitle } from "@/utils";
 
 const BASE_URL = "https://appraven.net/appraven/graphql";
 
-export type Device = "IPHONE" | "IPAD" | "APPLE_TV";
+type Device = "IPHONE" | "IPAD" | "APPLE_TV";
 
 interface App {
   __typename: "App";

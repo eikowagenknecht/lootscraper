@@ -42,7 +42,7 @@ interface BotConfig {
   dropPendingUpdates: boolean;
 }
 
-export class TelegramBotService {
+class TelegramBotService {
   private static instance: TelegramBotService | null = null;
   private bot: Bot<BotContext> | null = null;
   private botConfig: BotConfig | null = null;

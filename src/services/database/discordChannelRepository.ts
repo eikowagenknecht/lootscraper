@@ -14,7 +14,7 @@ export async function getAllDiscordChannels(): Promise<DiscordChannel[]> {
   }
 }
 
-export async function getDiscordChannel(
+async function getDiscordChannel(
   source: OfferSource,
   type: OfferType,
   duration: OfferDuration,
@@ -38,21 +38,7 @@ export async function getDiscordChannel(
   }
 }
 
-export async function getDiscordChannelByChannelId(
-  channelId: string,
-): Promise<DiscordChannel | undefined> {
-  try {
-    return await getDb()
-      .selectFrom("discord_channels")
-      .selectAll()
-      .where("channel_id", "=", channelId)
-      .executeTakeFirst();
-  } catch (error) {
-    handleError("get discord channel by channel id", error);
-  }
-}
-
-export async function createDiscordChannel(
+async function createDiscordChannel(
   channelId: string,
   source: OfferSource,
   type: OfferType,
@@ -101,10 +87,7 @@ export async function getOrCreateDiscordChannel(
   return createDiscordChannel(channelId, source, type, duration, platform);
 }
 
-export async function updateDiscordChannel(
-  id: number,
-  update: DiscordChannelUpdate,
-): Promise<void> {
+async function updateDiscordChannel(id: number, update: DiscordChannelUpdate): Promise<void> {
   try {
     await getDb().updateTable("discord_channels").set(update).where("id", "=", id).execute();
   } catch (error) {
@@ -117,41 +100,4 @@ export async function updateDiscordChannelLastOfferId(
   lastOfferId: number,
 ): Promise<void> {
   await updateDiscordChannel(id, { last_offer_id: lastOfferId });
-}
-
-export async function deleteDiscordChannel(id: number): Promise<void> {
-  try {
-    await getDb().deleteFrom("discord_channels").where("id", "=", id).execute();
-  } catch (error) {
-    handleError("delete discord channel", error);
-  }
-}
-
-export async function getChannelsNeedingOffers(): Promise<DiscordChannel[]> {
-  try {
-    // Get all channels that have offers newer than their last_offer_id
-    return await getDb()
-      .selectFrom("discord_channels")
-      .selectAll()
-      .where((qb) =>
-        qb(
-          "last_offer_id",
-          "<",
-          qb
-            .selectFrom("offers")
-            .select((selectQb) => selectQb.fn.max("id").as("max_id"))
-            .where((innerQb) =>
-              innerQb.and([
-                innerQb("offers.source", "=", innerQb.ref("discord_channels.source")),
-                innerQb("offers.type", "=", innerQb.ref("discord_channels.type")),
-                innerQb("offers.duration", "=", innerQb.ref("discord_channels.duration")),
-                innerQb("offers.platform", "=", innerQb.ref("discord_channels.platform")),
-              ]),
-            ),
-        ),
-      )
-      .execute();
-  } catch (error) {
-    handleError("get channels needing offers", error);
-  }
 }

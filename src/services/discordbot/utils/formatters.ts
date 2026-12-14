@@ -20,7 +20,7 @@ const SOURCE_COLORS: Record<OfferSource, number> = {
   [OfferSource.FAB]: 0xd6_f9_4c, // Fab lime green
 };
 
-export function getSourceColor(source: OfferSource): number {
+function getSourceColor(source: OfferSource): number {
   return SOURCE_COLORS[source];
 }
 
