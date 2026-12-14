@@ -122,43 +122,36 @@ export abstract class EpicMobileSraper extends BaseScraper {
       return [];
     }
 
-    return freeGameSection.offers
-      .filter((offer) => {
-        // Find the claim purchase type with a discount
-        const claimPurchase = offer.content.purchase.find(
-          (p) => p.purchaseType === "Claim" && p.discount,
-        );
-        return Boolean(claimPurchase);
-      })
-      .map((offer) => {
-        const claimPurchase = offer.content.purchase.find(
-          (p) => p.purchaseType === "Claim" && p.discount,
-        );
+    return freeGameSection.offers.flatMap((offer) => {
+      // Giveaways sometimes come without a discount object, so the end date is optional
+      const claimPurchase = offer.content.purchase.find((p) => p.purchaseType === "Claim");
 
-        if (!claimPurchase?.discount) {
-          throw new Error("Claim purchase with discount not found");
-        }
+      if (!claimPurchase) {
+        return [];
+      }
 
-        const res: Omit<NewOffer, "category"> = {
-          source: this.getSource(),
-          duration: this.getDuration(),
-          type: this.getType(),
-          platform: this.getPlatform(),
-          title: cleanGameTitle(offer.content.title),
-          probable_game_name: cleanGameTitle(offer.content.title),
-          seen_last: DateTime.now().toISO(),
-          seen_first: DateTime.now().toISO(),
-          valid_to: DateTime.fromISO(claimPurchase.discount.discountEndDate).toISO(),
-          rawtext: JSON.stringify({
-            title: offer.content.title,
-          }),
-          url: `https://store.epicgames.com/en-US/p/${offer.content.mapping.slug}`,
-          img_url: this.getMainImage(offer),
-        };
+      const endDate = claimPurchase.discount?.discountEndDate;
 
-        logger.verbose(res);
-        return res;
-      });
+      const res: Omit<NewOffer, "category"> = {
+        source: this.getSource(),
+        duration: this.getDuration(),
+        type: this.getType(),
+        platform: this.getPlatform(),
+        title: cleanGameTitle(offer.content.title),
+        probable_game_name: cleanGameTitle(offer.content.title),
+        seen_last: DateTime.now().toISO(),
+        seen_first: DateTime.now().toISO(),
+        valid_to: endDate ? DateTime.fromISO(endDate).toISO() : null,
+        rawtext: JSON.stringify({
+          title: offer.content.title,
+        }),
+        url: `https://store.epicgames.com/en-US/p/${offer.content.mapping.slug}`,
+        img_url: this.getMainImage(offer),
+      };
+
+      logger.verbose(res);
+      return [res];
+    });
   }
 
   private getMainImage(offer: {
